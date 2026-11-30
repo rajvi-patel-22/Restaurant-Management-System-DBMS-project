@@ -11,9 +11,11 @@
 		mysqli_select_db($con,'project');
 	
 	
-		$q = "select * from user where username='$uname' and password='$pwd1'";
-		$result=mysqli_query($con,$q);
-		$num=mysqli_num_rows($result);
+		$stmt = mysqli_prepare($con, "select * from user where username=? and password=?");
+		mysqli_stmt_bind_param($stmt, "ss", $uname, $pwd1);
+		mysqli_stmt_execute($stmt);
+		mysqli_stmt_store_result($stmt);
+		$num=mysqli_stmt_num_rows($stmt);
 		
 		if($num==1)
 		{
